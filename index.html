@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SignTalk Classroom</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- MediaPipe Hands -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  
+  <header>
+    <div class="logo">
+      <span class="logo-icon">✋</span>
+      <h1>SignTalk <span>Classroom</span></h1>
+    </div>
+    <div class="header-subtitle">Real-time Sign Language Translator</div>
+  </header>
+
+  <main class="container">
+    
+    <!-- Left side: Camera feed -->
+    <section class="video-section panel">
+      <div class="panel-header">
+        <h2>Live Feed</h2>
+        <div id="status-indicator" class="status-indicator loading">
+          <span class="dot"></span>
+          <span class="status-text">Loading Model...</span>
+        </div>
+      </div>
+      <div class="video-container">
+        <!-- Hidden video element to capture webcam -->
+        <video id="input_video" style="display: none;" playsinline></video>
+        <!-- Canvas for drawing landmarks and overlay -->
+        <canvas id="output_canvas"></canvas>
+        
+        <!-- Teacher Live Subtitles Overlay -->
+        <div class="subtitles-overlay">
+          <span class="teacher-label">🗣 Teacher:</span>
+          <span id="subtitle-text">Listening for speech...</span>
+        </div>
+      </div>
+      <div class="instructions">
+        <h3>Supported Gestures:</h3>
+        <ul>
+          <li><strong>🖐 Hello</strong>: All fingers up</li>
+          <li><strong>💧 Water</strong>: Index, Middle, Ring up</li>
+          <li><strong>👌 Perfect</strong>: Index closed, others up</li>
+          <li><strong>✌ Thank You</strong>: Index & Middle up</li>
+          <li><strong>🤟 I Love You</strong>: Index & Pinky up</li>
+          <li><strong>🤙 Call Me</strong>: Only Pinky up</li>
+          <li><strong>☝ No</strong>: Only Index up</li>
+         
+          <li><strong>👍 Yes</strong>: Thumb up (fist)</li>
+          <li><strong>✊ Help</strong>: Closed fist</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Right side: Results & History -->
+    <section class="translation-section panel">
+      <div class="panel-header">
+        <h2>Current Translation</h2>
+      </div>
+      
+      <div class="current-translation-box">
+        <p id="current-text" class="placeholder">Waiting for gesture...</p>
+      </div>
+
+      <div class="history-container">
+        <h3>Translation History</h3>
+        <ul id="history-list">
+          <!-- History items will be inserted here -->
+          <li class="empty-state">No signs detected yet.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Script logic -->
+  <script src="script.js"></script>
+</body>
+</html>
